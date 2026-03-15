@@ -1,0 +1,8 @@
+# This file keeps the data/ folder tracked by Git.
+# Place your IBM AML CSV file here:
+#   HI-Small_Trans.csv
+#
+# Download from:
+#   https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+#
+# The CSV file itself is excluded via .gitignore (data/*.csv)

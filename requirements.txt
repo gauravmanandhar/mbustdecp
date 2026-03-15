@@ -1,0 +1,8 @@
+# Extra packages installed on top of the official apache/airflow:2.8.0 image
+# Do NOT include apache-airflow itself — it is already in the base image
+
+apache-airflow-providers-snowflake==5.1.0
+snowflake-connector-python==3.6.0
+pandas==2.0.3
+black==23.3.0
+flake8==6.0.0
