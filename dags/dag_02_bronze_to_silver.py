@@ -68,7 +68,15 @@ with DAG(
               AND timestamp_raw NOT IN (
                   SELECT transaction_ts::VARCHAR
                   FROM MBUST_GAURAV_025MDS06.SILVER.STG_TRANSACTIONS
-              );
+              )
+              -- Ensure NOT NULL columns get no NULLs (avoid IntegrityError)
+              AND TRY_TO_TIMESTAMP(timestamp_raw) IS NOT NULL
+              AND TRY_TO_NUMBER(from_bank) IS NOT NULL
+              AND COALESCE(TRIM(from_account), '') <> ''
+              AND TRY_TO_NUMBER(to_bank) IS NOT NULL
+              AND COALESCE(TRIM(to_account), '') <> ''
+              AND TRY_TO_NUMBER(amount_paid, 18, 2) IS NOT NULL
+              AND TRY_TO_NUMBER(amount_received, 18, 2) IS NOT NULL;
         """,
     )
 
